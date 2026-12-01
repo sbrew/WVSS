@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/static/css/main.d6053e57.css",
+    "main.css": "/static/css/main.4641e37b.css",
     "main.js": "/static/js/main.ea2a2072.js",
     "static/js/239.fb2f27ea.chunk.js": "/static/js/239.fb2f27ea.chunk.js",
     "static/js/213.efaabdea.chunk.js": "/static/js/213.efaabdea.chunk.js",
@@ -51,7 +51,7 @@
     "static/media/snowmobiling-forester-pow-carve-1-banner-736x246.jpg": "/static/media/snowmobiling-forester-pow-carve-1-banner-736x246.0d2128a73517777b723d.jpg",
     "static/media/snowmobiling-forester-pow.jpg": "/static/media/snowmobiling-forester-pow.0d2128a73517777b723d.jpg",
     "index.html": "/index.html",
-    "main.d6053e57.css.map": "/static/css/main.d6053e57.css.map",
+    "main.4641e37b.css.map": "/static/css/main.4641e37b.css.map",
     "main.ea2a2072.js.map": "/static/js/main.ea2a2072.js.map",
     "239.fb2f27ea.chunk.js.map": "/static/js/239.fb2f27ea.chunk.js.map",
     "213.efaabdea.chunk.js.map": "/static/js/213.efaabdea.chunk.js.map",
@@ -59,7 +59,7 @@
     "453.7bf6ce96.chunk.js.map": "/static/js/453.7bf6ce96.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d6053e57.css",
+    "static/css/main.4641e37b.css",
     "static/js/main.ea2a2072.js"
   ]
 }
