@@ -235,6 +235,7 @@ function Home() {
         { name: "Toby Creek Adventures", logo: sponsorTobyCreek },
         { name: "Diamond Heating", logo: sponsorDiamondHeating },
         { name: "Rockwall Drywall", logo: sponsorRockwall },
+        { name: "Kenpesqt", logo: sponsorKenpesqt },
       ]}
     />
 
@@ -261,13 +262,12 @@ function Home() {
     /> */}
 
     {/* PLATINUM */}
-    <SponsorTier
+    {/* <SponsorTier
       title="PLATINUM"
       tierClass="platinum"
       sponsors={[
-        { name: "Kenpesqt", logo: sponsorKenpesqt },
       ]}
-    />
+    /> */}
 
     {/* WVSS BUSINESS SUPPORT */}
     <SponsorTier
