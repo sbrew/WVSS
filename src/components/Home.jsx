@@ -4,62 +4,81 @@ import Slider from 'react-slick';  // Import React Slick
 import bcsfLogo from '../assets/BCSFLogo.png';
 import bcsfLogo2 from '../assets/BCSFLogo2.jpg';
 import rafflepic2425 from '../assets/rafflepic2425.jpeg';
-import sponsor1 from '../assets/Alpine_Building_Operations.png';
-import sponsor2 from '../assets/Amped_Up.png';
-import sponsor3 from '../assets/Asia_Nova_Lounge.png';
-import sponsor4 from '../assets/Be_Seen_Street_Team.png';
-import sponsor5 from '../assets/Beyond_BNB.png';
-import sponsor6 from '../assets/Brockmeyer_Landscaping.png';
-import sponsor7 from '../assets/Conrads.png';
-import sponsor8 from '../assets/CV_Freight.png';
-import sponsor9 from '../assets/Dave_McGrath.png';
-import sponsor10 from '../assets/Horsethief_Creek_Pub.png';
-import sponsor11 from '../assets/Ion_Suspension.png';
-import sponsor12 from '../assets/Kool_Country_Towing.png';
-import sponsor13 from '../assets/LandQuest.png';
-import sponsor14 from '../assets/Palliser_Printing.png';
-import sponsor15 from '../assets/Peaks_Storage.png';
-import sponsor16 from '../assets/Rona.png';
-import sponsor17 from '../assets/Superstarr_Cleaning.png';
-import sponsor18 from '../assets/Syndicate.png';
-import sponsor19 from '../assets/Total_Care.png';
+import sponsorAlpine from '../assets/Alpine Building Operations & Maintenance.png';
+import sponsorAmped from '../assets/Amped Up Electrical.png';
+import sponsorBeSeen from '../assets/Be Seen Street Team.png';
+import sponsorBeyond from '../assets/Beyondbnb.png';
+import sponsorBrockmeyer from '../assets/Brockmeyer Landscaping.png';
+import sponsorColumbiaFreight from '../assets/Columbia Valley Freight.png';
+import sponsorDaveMcGrath from '../assets/CIR Realty - Dave McGrath.png';
+import sponsorHorsethief from '../assets/Horsethief Creek Pub & Eatery.png';
+import sponsorIon from '../assets/ION2 Progression Suspension.png';
+import sponsorKoolCountry from '../assets/Kool Country Towing & Auto Wrecking.png';
+import sponsorLandquest from '../assets/LandQuest Realty (SVG).png';
+import sponsorPalliser from '../assets/Palliser Printing & Signs.png';
+import sponsorPeaks from '../assets/Peaks Storage Solutions.png';
+import sponsorSuperStarr from '../assets/SuperStarr Cleaning.png';
+import sponsorSyndicate from '../assets/Syndicate Boardshop.png';
+import sponsorAllSeasons from '../assets/All Seasons Motor Sports.png';
+import sponsorEmsonMarine from '../assets/Emson Maintenance & Marine.png';
+import sponsorTobyCreek from '../assets/Toby Creek Adventures.png';
+import sponsorDiamondHeating from '../assets/Diamond Heating & Spas.png';
+import sponsorRockwall from '../assets/Rockwall Drywall Systems.png';
+import sponsorColumbiaEngineering from '../assets/Columbia Valley Engineering.png';
+import sponsorValhalla from '../assets/Valhalla Pure Outfitters.png';
+import sponsorDaraDolphins from '../assets/Dara_s Dolphins Transportation.png';
+import sponsorKenpesqt from '../assets/Kenpesq_t.png';
+import sponsorWindsorPlywood from '../assets/Windsor Plywood (Invermere Skidoo Club sign).png';
+import sponsorValbella from '../assets/Valbella Gourmet Foods.png';
+
+
+const SponsorTier = ({ title, sponsors, tierClass }) => (
+  <div className={`sponsor-tier ${tierClass}`}>
+    <h3 className="sponsor-tier-title">{title}</h3>
+
+    <div className="sponsor-tier-grid">
+      {sponsors.map((sponsor) => (
+        <div className="sponsor-card" key={sponsor.name}>
+          {sponsor.logo ? (
+            <img
+              src={sponsor.logo}
+              alt={sponsor.name}
+              className="sponsor-logo"
+            />
+          ) : (
+            <span className="sponsor-name">
+              {sponsor.name}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 function Home() {
   const today = new Date();
+  const raffleEndDate = new Date(today.getFullYear(), 11, 5, 23, 59, 59);
+  const showRaffle = today <= raffleEndDate;
   const month = today.getMonth();
   const day = today.getDate();
   const [facebookPost, setFacebookPost] = useState(null);
 
-  const getBannerAndCatamountText = () => {
-    const bannerText = (() => {
-      // June 1 – Nov 30 closure
-      if ((month === 5 && day >= 1) || (month === 10 && day <= 30) || (month > 5 && month < 10)) {
-        return (
-          "Please be aware that the Forster area is closed to motorized vehicles from June 1st - November 30th. " +
-          "We kindly ask that everyone respect this closure.\n" +
-          "If you have any questions regarding the closure, please feel free to reach out to us."
-        );
-      }
-      // Dec 1 – Feb 14 open
-      else if ((month === 11 || month === 0) || (month === 1 && day <= 14)) {
-        return "The Forster area is open.";
-      }
-      return "";
-    })();
+  const CLOSURE_TEXT = "Please be aware that the Forster area is closed to motorized vehicles from June 1st - November 30th. " + "We kindly ask that everyone respect this closure.\n" + "If you have any questions regarding the closure, please feel free to reach out to us.";
 
-    const catamountText = (() => {
-      // Feb 15 – May 31 open for Catamount
-      if ((month === 11 || month === 0) || (month === 1 && day <= 14)) {
-        return "Catamount Glacier will be open to snowmobiling February 15 to May 31.";
-      } else if ((month === 1 && day >= 15) || (month > 1 && month < 5) || (month === 4 && day <= 31)) {
-        return "Forster and Catamount areas are wide open.";
-      }
-      return "";
-    })();
-
-    return { bannerText, catamountText };
-  };
-
+  const SEASON_TEXT = {
+    closed: { bannerText: CLOSURE_TEXT, catamountText: "" },
+    winter: { bannerText: "The Forster area is open.",
+      catamountText: "Catamount Glacier will be open to snowmobiling February 15 to May 31." },
+      spring: { bannerText: "", catamountText: "Forster and Catamount areas are wide open." }
+    };
+      // Dates are compared as MMDD numbers, e.g. Dec 1 -> 1201
+  const getSeason = (date) => { const mmdd = (date.getMonth() + 1) * 100 + date.getDate();
+      if (mmdd >= 601 && mmdd <= 1130) return "closed"; // Jun 1 – Nov 30
+      if (mmdd >= 215 && mmdd <= 531) return "spring"; // Feb 15 – May 31
+      return "winter"; // Dec 1 – Feb 14
+    };
+  const getBannerAndCatamountText = (date = new Date()) => SEASON_TEXT[getSeason(date)];
   const { bannerText, catamountText } = getBannerAndCatamountText();
 
   // useEffect(() => {
@@ -141,109 +160,145 @@ function Home() {
 
 
       {/* Updated Raffle Section */}
-      <div className="home-Raffle-section">
-        <h2 className="section-header">2025/2026 Windermere Valley Snowmobile Society 50/50</h2>
-        <div className="column-right">
-          <img src={rafflepic2425} alt="Raffle Prizes" />
-        </div>
-        <div className="two-column">
-          {/* <div className="column-left">
-            <h5 className="prize-header">FIRST PRIZE</h5>
-            <p>
-              Klim Aspect 16 Avalanche airbag pak with Alpride E2 air bag system
-              (Valued at $1800)
-            </p>
-            <h5 className="prize-header">SECOND PRIZE</h5>
-            <p>
-              Mammut Barryvox S transceiver
-              Mammut 320 Probe
-              Mammut Alugator Pro Light Shovel/Hoe
-              (Combined value of $855)
-            </p>
-            <h5 className="prize-header">THIRD PRIZE</h5>
-            <p>
-              $500 value of local restaurant gift certificates
-            </p>
-          </div> */}
-        </div>
-        <h3 className="section-subheader">Tickets on sale until January 10</h3>
-        <div className="section-button">
-          <a
-            href="https://www.rafflebox.ca/raffle/wvs"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="explore-button"
-          >
-            Enter Here!
-          </a>
-        </div>
-      </div>
-
-      <section>
-        {/* Sponsors Section with Images in a Row */}
-        <div className="sponsors-banner">
-          <h2 className="section-header">Our Sponsors</h2>
-          <div className="sponsor-images">
-            <div className="sponsor-image">
-              <img src={sponsor1} alt="Sponsor 1" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor2} alt="Sponsor 2" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor3} alt="Sponsor 3" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor4} alt="Sponsor 4" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor5} alt="Sponsor 5" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor6} alt="Sponsor 6" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor7} alt="Sponsor 7" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor8} alt="Sponsor 8" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor9} alt="Sponsor 9" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor10} alt="Sponsor 10" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor11} alt="Sponsor 11" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor12} alt="Sponsor 12" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor13} alt="Sponsor 13" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor14} alt="Sponsor 14" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor15} alt="Sponsor 15" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor16} alt="Sponsor 16" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor17} alt="Sponsor 17" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor18} alt="Sponsor 18" />
-            </div>
-            <div className="sponsor-image">
-              <img src={sponsor19} alt="Sponsor 19" />
-            </div>
+      {showRaffle && (
+        <div className="home-Raffle-section">
+          <h2 className="section-header">Windermere Valley Snowmobile Society 50/50</h2>
+          <div className="column-right">
+            <img src={rafflepic2425} alt="Raffle Prizes" />
           </div>
+          <div className="two-column">
+            {/* <div className="column-left">
+              <h5 className="prize-header">FIRST PRIZE</h5>
+              <p>
+                Klim Aspect 16 Avalanche airbag pak with Alpride E2 air bag system
+                (Valued at $1800)
+              </p>
+              <h5 className="prize-header">SECOND PRIZE</h5>
+              <p>
+                Mammut Barryvox S transceiver
+                Mammut 320 Probe
+                Mammut Alugator Pro Light Shovel/Hoe
+                (Combined value of $855)
+              </p>
+              <h5 className="prize-header">THIRD PRIZE</h5>
+              <p>
+                $500 value of local restaurant gift certificates
+              </p>
+            </div> */}
+          </div>
+          <h3 className="section-subheader">Tickets on sale until December 5</h3>
+          <div className="section-button">
+            <a
+              href="https://www.rafflebox.ca/raffle/wvs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="explore-button"
+            >
+              Enter Here!
+            </a>
+          </div>
+          <p className="raffle-funds-text">
+            Proceeds from the raffle will go directly toward supporting the
+            maintenance and upkeep of our groomers, trails, and cabins, helping
+            us keep the Windermere Valley riding experience safe, enjoyable,
+            and accessible for everyone.
+          </p>
         </div>
-      </section>
+      )}
+      {/* Sponsors Section */}
+<section className="sponsors-section">
+  <div className="sponsors-banner">
+    <h2 className="section-header">Our Sponsors</h2>
+
+    {/* BRONZE */}
+    <SponsorTier
+      title="BRONZE"
+      tierClass="bronze"
+      sponsors={[
+        { name: "Beyond BNB", logo: sponsorBeyond },
+        { name: "Amped Up Electrical", logo: sponsorAmped },
+        { name: "Dave McGrath Real Estate", logo: sponsorDaveMcGrath },
+        { name: "NAPA / Kool Country", logo: sponsorKoolCountry },
+        { name: "All Seasons Motorsports", logo: sponsorAllSeasons },
+        { name: "Emson Marine", logo: sponsorEmsonMarine },
+        { name: "Ion Suspension", logo: sponsorIon },
+      ]}
+    />
+
+    {/* SILVER */}
+    <SponsorTier
+      title="SILVER"
+      tierClass="silver"
+      sponsors={[
+        { name: "Brockmeyer Landscaping", logo: sponsorBrockmeyer },
+        { name: "Columbia Valley Freight", logo: sponsorColumbiaFreight },
+        { name: "Toby Creek Adventures", logo: sponsorTobyCreek },
+        { name: "Diamond Heating", logo: sponsorDiamondHeating },
+        { name: "Rockwall Drywall", logo: sponsorRockwall },
+      ]}
+    />
+
+    {/* AFFILIATE */}
+    <SponsorTier
+      title="AFFILIATE"
+      tierClass="affiliate"
+      sponsors={[
+        { name: "Syndicate Boardshop", logo: sponsorSyndicate },
+        { name: "Peaks Storage Solutions", logo: sponsorPeaks },
+        { name: "Horsethief Pub", logo: sponsorHorsethief },
+        { name: "Columbia Valley Engineering", logo: sponsorColumbiaEngineering },
+        { name: "Landquest", logo: sponsorLandquest },
+        { name: "Vahalla Outfitters", logo: sponsorValhalla },
+        { name: "Dara Dolphins", logo: sponsorDaraDolphins },
+      ]}
+    />
+
+    {/* GOLD */}
+    {/* <SponsorTier
+      title="GOLD"
+      tierClass="gold"
+      sponsors={[]}
+    /> */}
+
+    {/* PLATINUM */}
+    <SponsorTier
+      title="PLATINUM"
+      tierClass="platinum"
+      sponsors={[
+        { name: "Kenpesqt", logo: sponsorKenpesqt },
+      ]}
+    />
+
+    {/* WVSS BUSINESS SUPPORT */}
+    <SponsorTier
+      title="WVSS BUSINESS SUPPORT"
+      tierClass="business-support"
+      sponsors={[
+        { name: "Palliser Printing", logo: sponsorPalliser },
+        { name: "Windsor Plywood", logo: sponsorWindsorPlywood },
+        {
+          name: "Alpine Building Operations & Maintenance",
+          logo: sponsorAlpine,
+        },
+        { name: "Be Seen Street Team", logo: sponsorBeSeen },
+        { name: "Super Starr Cleaning", logo: sponsorSuperStarr },
+        { name: "Valbella", logo: sponsorValbella },
+      ]}
+    />
+
+    {/* GROOMING SPONSORSHIP */}
+    <SponsorTier
+      title="GROOMING SPONSORSHIP"
+      tierClass="grooming"
+      sponsors={[
+        { name: "M&H Logging" },
+        { name: "Wildwynd Resources" },
+        { name: "Chasse Holdings" },
+      ]}
+    />
+
+  </div>
+</section>
 
       <div className="home-proud-member" style={{ paddingBottom: '10px' }}>
         <p>Proud Member</p>

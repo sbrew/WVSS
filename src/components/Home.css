@@ -7,6 +7,16 @@
   margin-bottom: 20px; /* Increased bottom margin for spacing */
 }
 
+.raffle-funds-text {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 900px;
+  margin: 30px auto 10px;
+  padding: 0 20px;
+}
+
 .home-banner p {
   background-color: black;
   color: white;
@@ -221,4 +231,145 @@
     height: 60px; /* Even smaller images on very small screens */
   }
 }
+.sponsors-section {
+  width: 100%;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
 
+.sponsors-banner {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+.sponsor-tier {
+  width: 100%;
+  margin: 35px auto;
+  padding: 30px 25px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.sponsor-tier-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #ccc;
+  letter-spacing: 2px;
+}
+
+.sponsor-tier-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.sponsor-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  min-height: 140px;
+  padding: 15px;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 6px;
+}
+
+.sponsor-logo {
+  max-width: 100%;
+  max-height: 145px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.sponsor-name {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Tier heading colours */
+.bronze .sponsor-tier-title {
+  border-color: #cd7f32;
+  color: #9b5a20;
+}
+
+.silver .sponsor-tier-title {
+  border-color: #a7a7a7;
+  color: #666;
+}
+
+.gold .sponsor-tier-title {
+  border-color: #d4af37;
+  color: #a88920;
+}
+
+.platinum .sponsor-tier-title {
+  border-color: #607d8b;
+  color: #455a64;
+}
+
+.affiliate .sponsor-tier-title {
+  border-color: #537b55;
+  color: #426a44;
+}
+
+.business-support .sponsor-tier-title {
+  border-color: #315b75;
+  color: #315b75;
+}
+
+.grooming .sponsor-tier-title {
+  border-color: #52715a;
+  color: #52715a;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+  .sponsors-section {
+    padding: 25px 10px;
+  }
+
+  .sponsor-tier {
+    padding: 20px 10px;
+    margin: 20px auto;
+  }
+
+  .sponsor-tier-grid {
+    gap: 15px;
+  }
+  
+  .sponsor-card {
+    width: 250px;
+    min-height: 165px;
+    padding: 15px;
+  }
+
+  .sponsor-logo {
+    max-height: 85px;
+  }
+
+  .sponsor-tier-title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sponsor-card {
+    width: 145px;
+    min-height: 100px;
+  }
+
+  .sponsor-logo {
+    max-height: 75px;
+  }
+}
