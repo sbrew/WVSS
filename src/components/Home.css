@@ -1,20 +1,43 @@
+
+/* =========================================
+   GLOBAL SIZING AND RESPONSIVENESS
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+.home-banner,
+.home-Raffle-section,
+.sponsors-section,
+.sponsors-banner,
+.sponsor-tier,
+.home-social {
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+/* =========================================
+   HOME BANNER
+========================================= */
+
 .home-banner {
   background-color: black;
   color: white;
   text-align: center;
-  padding: 0 20px; /* Added horizontal padding */
-  font-size: 1em;
-  margin-bottom: 20px; /* Increased bottom margin for spacing */
-}
-
-.raffle-funds-text {
-  text-align: center;
-  font-size: 1.1rem;
-  font-weight: 500;
-  line-height: 1.6;
-  max-width: 900px;
-  margin: 30px auto 10px;
   padding: 0 20px;
+  font-size: 1em;
+  margin-bottom: 20px;
+  width: 100%;
 }
 
 .home-banner p {
@@ -25,21 +48,30 @@
   font-weight: bold;
   font-size: 1.1em;
   line-height: 1.5;
-  white-space: pre-line; /* Ensures line breaks are displayed */
-  margin: 0; /* Remove default margin to eliminate spacing between paragraphs */
+  white-space: pre-line;
+  margin: 0;
+  overflow-wrap: break-word;
 }
 
 .home-title {
   text-align: center;
   font-size: 2rem;
   margin-bottom: 1rem;
+  overflow-wrap: break-word;
 }
+
+
+/* =========================================
+   HOME BUTTONS
+========================================= */
 
 .home-buttons {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
   margin-bottom: 15px;
+  max-width: 100%;
 }
 
 .home-button {
@@ -51,28 +83,46 @@
   background-color: #007bff;
   color: white;
   transition: background-color 0.3s ease;
+  max-width: 100%;
+  text-align: center;
 }
 
 .home-button:hover {
   background-color: #0056b3;
 }
 
+
+/* =========================================
+   SOCIAL MEDIA
+========================================= */
+
 .home-social {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   margin-top: 20px;
+  width: 100%;
 }
 
-.home-facebook, .home-instagram {
-  flex: 1;
+.home-facebook,
+.home-instagram {
+  flex: 1 1 300px;
+  min-width: 0;
   background-color: #f8f9fa;
   padding: 10px;
   border-radius: 5px;
+  overflow-wrap: break-word;
 }
+
+
+/* =========================================
+   PROUD MEMBER SECTION
+========================================= */
 
 .home-proud-member {
   text-align: center;
   margin-top: 20px;
+  max-width: 100%;
 }
 
 .home-proud-member p {
@@ -82,89 +132,97 @@
 }
 
 .proud-member-image {
-  width: 250px; /* Adjust size as needed */
+  display: block;
+  width: 250px;
+  max-width: 100%;
   height: auto;
+  margin: 0 auto;
 }
 
 .bcsf-logo {
   width: 250px;
+  max-width: 100%;
   height: auto;
   transition: width 0.3s ease;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .bcsf-logo {
-    width: 150px;
-  }
-}
+
+/* =========================================
+   RAFFLE SECTION
+========================================= */
 
 .home-Raffle-section {
+  width: 100%;
   margin-top: 40px;
   padding: 20px;
-  background-color: #f9f9f9; /* Light gray background */
+  background-color: #f9f9f9;
   text-align: center;
+  overflow-wrap: break-word;
+}
+
+.raffle-funds-text {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 900px;
+  width: 100%;
+  margin: 30px auto 10px;
+  padding: 0 20px;
 }
 
 .prize-header {
-  color: #007bff; /* Same blue as the hover effect on header menu */
-  font-size: 1.25rem; /* Adjust font size for better readability */
-  margin: 10px 0; /* Add some space above and below */
+  color: #007bff;
+  font-size: 1.25rem;
+  margin: 10px 0;
 }
 
 .section-header {
   font-size: 2rem;
   margin-bottom: 20px;
   color: #333;
-}
-
-.two-column {
-  display: flex;
-  gap: 20px;
-  margin: 20px auto; /* Center the columns horizontally */
-  width: 65%; /* Columns take up 70% of the screen width */
-  justify-content: space-between; /* Add spacing between the columns */
-  align-items: flex-start; /* Align items to the top when stacking */
-}
-
-.column-left, .column-right {
-  flex: 1 1 100%; /* Default to full width on small screens */
-  text-align: center; /* Center-align content for both columns */
-}
-
-.column-left {
-  flex: 1 1 33%; /* 33% width for larger screens */
-}
-
-.column-right {
-  flex: 1 1 67%; /* 67% width for larger screens */
-}
-
-.column-right img {
-  max-width: 100%; /* Ensure the image doesn’t exceed its container width */
-  height: auto; /* Maintain aspect ratio */
-  border-radius: 8px; /* Optional: Add rounded corners */
-}
-
-/* Responsive Rules */
-@media (max-width: 1220px) {
-  .two-column {
-    flex-wrap: wrap; /* Enable wrapping for smaller screens */
-    width: 90%; /* Increase the width to make better use of smaller screens */
-  }
-
-  .column-left, .column-right {
-    flex: 1 1 100%; /* Stack columns vertically */
-  }
-
-  .column-right img {
-    margin-top: 20px; /* Add space between text and image when stacked */
-  }
+  overflow-wrap: break-word;
 }
 
 .section-subheader {
   font-size: 1.5rem;
   margin: 20px 0;
+  overflow-wrap: break-word;
+}
+
+.two-column {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 20px auto;
+  width: 65%;
+  max-width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.column-left,
+.column-right {
+  flex: 1 1 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.column-left {
+  flex: 1 1 30%;
+}
+
+.column-right {
+  flex: 1 1 60%;
+}
+
+.column-right img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto;
 }
 
 .section-button .explore-button {
@@ -182,9 +240,25 @@
   background-color: #0056b3;
 }
 
-.sponsors-banner {
+
+/* =========================================
+   SPONSORS SECTION
+========================================= */
+
+.sponsors-section {
+  width: 100%;
+  max-width: 100%;
+  padding: 40px 15px;
+  margin: 0;
   text-align: center;
-  padding: 40px 20px;
+}
+
+.sponsors-banner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
 }
 
 .sponsors-banner h2 {
@@ -192,64 +266,59 @@
   margin-bottom: 20px;
 }
 
-/* Banner container for sponsor images */
+/* Legacy sponsor image layout */
+
 .sponsor-images {
   display: flex;
-  flex-wrap: wrap; /* Ensure the images wrap to the next line if necessary */
-  justify-content: center; /* Center the images */
-  gap: 20px; /* Add space between images */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
 }
 
 .sponsors-wrapper {
   width: 100%;
+  max-width: 100%;
   display: flex;
   justify-content: center;
+  min-width: 0;
 }
+
 .sponsors-image {
-  width: auto; /* Keep the aspect ratio intact */
-  object-fit: contain; /* Ensure images fit well */
-  border-radius: 8px; /* Optional: Add rounded corners */
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
-/* Individual sponsor image styles */
+.sponsor-image {
+  max-width: 100%;
+}
+
 .sponsor-image img {
-  height: 150px; /* Set the height for images */
-  width: auto; /* Keep the aspect ratio intact */
-  object-fit: contain; /* Ensure images fit well */
-  border-radius: 8px; /* Optional: Add rounded corners */
-}
-
-/* Optional: Make sure the images are responsive */
-@media (max-width: 768px) {
-  .sponsor-image img {
-    height: 80px; /* Slightly smaller images on mobile */
-  }
-}
-
-@media (max-width: 480px) {
-  .sponsor-image img {
-    height: 60px; /* Even smaller images on very small screens */
-  }
-}
-.sponsors-section {
-  width: 100%;
-  padding: 40px 20px;
-  box-sizing: border-box;
-}
-
-.sponsors-banner {
-  width: 100%;
-  max-width: none;
+  display: block;
+  max-width: 100%;
+  height: 150px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
   margin: 0 auto;
 }
 
+
+/* =========================================
+   SPONSOR TIERS
+========================================= */
+
 .sponsor-tier {
   width: 100%;
+  max-width: 100%;
   margin: 35px auto;
   padding: 30px 25px;
-  box-sizing: border-box;
   border-radius: 8px;
   background: #f7f7f7;
+  min-width: 0;
 }
 
 .sponsor-tier-title {
@@ -260,6 +329,7 @@
   padding-bottom: 12px;
   border-bottom: 3px solid #ccc;
   letter-spacing: 2px;
+  overflow-wrap: break-word;
 }
 
 .sponsor-tier-grid {
@@ -267,22 +337,26 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 30px;
+  gap: 25px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .sponsor-card {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 220px;
-  min-height: 140px;
+  flex: 0 1 220px;
+  min-width: 0;
+  min-height: 165px;
   padding: 15px;
-  box-sizing: border-box;
   background: white;
   border-radius: 6px;
 }
 
 .sponsor-logo {
+  display: block;
   max-width: 100%;
   max-height: 145px;
   width: auto;
@@ -295,9 +369,14 @@
   font-size: 1rem;
   font-weight: 600;
   color: #333;
+  overflow-wrap: break-word;
 }
 
-/* Tier heading colours */
+
+/* =========================================
+   SPONSOR TIER COLOURS
+========================================= */
+
 .bronze .sponsor-tier-title {
   border-color: #cd7f32;
   color: #9b5a20;
@@ -333,8 +412,37 @@
   color: #52715a;
 }
 
-/* Tablet and mobile */
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1220px) {
+  .two-column {
+    width: 90%;
+    flex-wrap: wrap;
+  }
+
+  .column-left,
+  .column-right {
+    flex: 1 1 100%;
+  }
+
+  .column-right img {
+    margin-top: 20px;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
 @media (max-width: 768px) {
+  .bcsf-logo {
+    width: 150px;
+  }
+
   .sponsors-section {
     padding: 25px 10px;
   }
@@ -347,11 +455,11 @@
   .sponsor-tier-grid {
     gap: 15px;
   }
-  
+
   .sponsor-card {
-    width: 250px;
-    min-height: 165px;
-    padding: 15px;
+    flex: 0 1 200px;
+    min-height: 130px;
+    padding: 10px;
   }
 
   .sponsor-logo {
@@ -361,15 +469,88 @@
   .sponsor-tier-title {
     font-size: 1.3rem;
   }
+
+  .sponsor-image img {
+    height: 80px;
+  }
+
+  .two-column {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home-social {
+    flex-direction: column;
+  }
+
+  .home-facebook,
+  .home-instagram {
+    width: 100%;
+  }
+
+  .home-Raffle-section {
+    padding: 20px 12px;
+  }
+
+  .raffle-funds-text {
+    padding: 0 5px;
+  }
 }
 
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
 @media (max-width: 480px) {
+  .home-title {
+    font-size: 1.7rem;
+  }
+
+  .section-header {
+    font-size: 1.6rem;
+  }
+
+  .section-subheader {
+    font-size: 1.2rem;
+  }
+
+  .home-banner {
+    padding: 0 10px;
+  }
+
+  .home-banner p {
+    padding: 10px;
+    font-size: 1rem;
+  }
+
   .sponsor-card {
-    width: 145px;
+    flex-basis: 145px;
     min-height: 100px;
   }
 
   .sponsor-logo {
     max-height: 75px;
+  }
+
+  .sponsor-image img {
+    height: 60px;
+  }
+
+  .sponsor-tier-title {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+
+  .home-buttons {
+    gap: 10px;
+  }
+
+  .home-button {
+    padding: 0.5rem 1rem;
+  }
+
+  .home-Raffle-section {
+    padding: 15px 10px;
   }
 }
